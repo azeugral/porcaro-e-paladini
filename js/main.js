@@ -1,7 +1,6 @@
 (function(){
   var d=document, root=d.documentElement;
   root.classList.add('js');
-  var EQ={};d.querySelectorAll('.perfil').forEach(function(a){EQ[a.id.slice(2)]={zap:a.dataset.zap,trat:a.dataset.trat,nome:a.querySelector('h3').textContent,el:a}});
 
   /* nav sólida ao rolar + gaveta */
   var nav=d.querySelector('.nav'), menu=d.querySelector('.nav-menu'), gav=d.getElementById('gaveta');
@@ -11,32 +10,32 @@
   menu.addEventListener('click',function(){var a=gav.hidden;gav.hidden=!a;menu.setAttribute('aria-expanded',String(a));if(a)nav.classList.add('solida');else onScroll()});
   gav.addEventListener('click',function(e){if(e.target.closest('a'))fecha()});
 
-  /* fios: ligam cada folha dos autos ao quadro da foto */
+  /* entrada do topo: hero da home (com fios) ou topo das abas */
+  var hero=d.querySelector('.hero'), topoPag=d.querySelector('.topo-pag');
   var palco=d.querySelector('.hero-palco'), svg=d.querySelector('.fios'), quadro=d.querySelector('.hero-quadro');
   var pares=[['.fo1','.f1','e'],['.fo2','.f2','d'],['.fo3','.f3','e'],['.fo4','.f4','d']];
   function fios(){
-    if(getComputedStyle(svg).display==='none')return;
+    if(!svg||getComputedStyle(svg).display==='none')return;
     var P=palco.getBoundingClientRect(), Q=quadro.getBoundingClientRect();
     svg.setAttribute('viewBox','0 0 '+P.width+' '+P.height);
     pares.forEach(function(p,i){
       var f=d.querySelector(p[0]), path=svg.querySelector(p[1]);
       var r=f.getBoundingClientRect();
-      // posição sem o deslocamento da entrada
       var tx=new DOMMatrix(getComputedStyle(f).transform).m41||0;
       var esq=p[2]==='e';
       var x1=(esq?r.right:r.left)-tx-P.left, y1=r.top+r.height/2-P.top;
       var x2=(esq?Q.left:Q.right)-P.left+(esq?10:-10), y2=Q.top-P.top+Q.height*(i<2?.38:.62);
       var mx=(x1+x2)/2;
-      var dd='M'+x1.toFixed(1)+' '+y1.toFixed(1)+' C'+mx.toFixed(1)+' '+y1.toFixed(1)+' '+mx.toFixed(1)+' '+y2.toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1);
-      path.setAttribute('d',dd);
-      var L=Math.ceil(path.getTotalLength())+2; path.style.setProperty('--l',L);
+      path.setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+' C'+mx.toFixed(1)+' '+y1.toFixed(1)+' '+mx.toFixed(1)+' '+y2.toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1));
+      path.style.setProperty('--l',Math.ceil(path.getTotalLength())+2);
     });
   }
-  function inicia(){fios();requestAnimationFrame(function(){requestAnimationFrame(function(){d.querySelector('.hero').classList.add('pronto')})})}
-  var hi=quadro.querySelector('img');
-  if(d.fonts&&d.fonts.ready){Promise.all([d.fonts.ready,hi.decode?hi.decode().catch(function(){}):0]).then(inicia)}else inicia();
-  setTimeout(function(){if(!d.querySelector('.hero.pronto'))inicia()},1200);
-  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fios,80)});
+  var alvo=hero||topoPag;
+  function inicia(){fios();if(alvo)requestAnimationFrame(function(){requestAnimationFrame(function(){alvo.classList.add('pronto')})})}
+  var hi=(quadro||d).querySelector('.hero-quadro img,.pt-foto img');
+  if(d.fonts&&d.fonts.ready){Promise.all([d.fonts.ready,hi&&hi.decode?hi.decode().catch(function(){}):0]).then(inicia)}else inicia();
+  setTimeout(function(){if(alvo&&!alvo.classList.contains('pronto'))inicia()},1200);
+  if(svg){var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fios,80)})}
 
   /* entrada ao rolar, simétrica: o centro entra primeiro */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
@@ -45,40 +44,30 @@
     el.style.setProperty('--d',(Math.min(c,.5)*.4).toFixed(2)+'s');io.observe(el);
   });
 
-  /* autos: cada trecho é grifado ao passar pelo meio da tela, e a nota da defesa acende */
+  /* autos: cada trecho é grifado ao passar pelo meio da tela */
   var notas={};d.querySelectorAll('.nota').forEach(function(n){notas[n.dataset.n]=n});
   var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');var n=notas[e.target.dataset.n];if(n)n.classList.add('on');io2.unobserve(e.target)}})},{rootMargin:'-30% 0px -40% 0px'});
   d.querySelectorAll('mark.g').forEach(function(m){io2.observe(m)});
 
-  /* lightbox */
+  /* lightbox das fotos */
   var lb=d.getElementById('lb'), lbi=lb.querySelector('img'), lbc=lb.querySelector('figcaption'), ultimo=null;
-  d.querySelectorAll('.ft').forEach(function(b){b.addEventListener('click',function(){
+  d.querySelectorAll('button.ft').forEach(function(b){b.addEventListener('click',function(){
     ultimo=b;var im=b.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=b.dataset.legenda||'';lb.hidden=false;d.body.style.overflow='hidden';lb.querySelector('.lb-x').focus();
   })});
   function fechaLb(){lb.hidden=true;d.body.style.overflow='';if(ultimo)ultimo.focus()}
   lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.lb-x'))fechaLb()});
-  /* painel do perfil: foto em cor, bio e WhatsApp daquele advogado */
-  var pn=d.getElementById('painel'), pimg=pn.querySelector('.painel-foto img'), ptxt=pn.querySelector('.painel-txt'), deQuem=null;
-  d.querySelectorAll('.pessoa').forEach(function(b){b.addEventListener('click',function(){
-    var k=b.dataset.p, p=EQ[k]; deQuem=b;
-    var im=b.querySelector('img'); pimg.src=im.src; pimg.alt=im.alt;
-    ptxt.innerHTML=p.el.innerHTML;
-    ptxt.querySelector('h3').id='painel-nome';
-    var a=d.createElement('a'); a.className='btn btn-escuro btn-largo'; a.target='_blank'; a.rel='noopener';
-    a.href='https://wa.me/'+p.zap+'?text='+encodeURIComponent('Olá, '+p.trat+'! Vim pelo site do Porcaro e Paladini e gostaria de conversar sobre um caso.');
-    a.textContent='Falar com '+p.trat+' no WhatsApp'; ptxt.appendChild(a);
-    pn.hidden=false; d.body.style.overflow='hidden'; pn.querySelector('.painel-caixa').scrollTop=0; pn.querySelector('.painel-x').focus();
-  })});
-  function fechaP(){pn.hidden=true;d.body.style.overflow='';if(deQuem)deQuem.focus()}
-  pn.addEventListener('click',function(e){if(e.target===pn||e.target.closest('.painel-x'))fechaP()});
-
-  addEventListener('keydown',function(e){if(e.key==='Escape'){if(!lb.hidden)fechaLb();if(!pn.hidden)fechaP();if(!gav.hidden)fecha()}});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){if(!lb.hidden)fechaLb();if(!gav.hidden)fecha()}});
 
   /* formulário → WhatsApp de quem cuida do assunto */
-  var form=d.getElementById('form'), dest=d.getElementById('destino');
-  function quem(){var esc=form.elements.quem.value; if(esc)return esc; var r=form.querySelector('[name=area]:checked'); return r?r.dataset.p:'marcos'}
+  var form=d.getElementById('form');
+  if(!form)return;
+  var EQ=JSON.parse(form.dataset.eq), dest=d.getElementById('destino');
+  var q=new URLSearchParams(location.search);
+  if(q.get('area')){var r0=form.querySelector('[name=area][data-a="'+q.get('area')+'"]');if(r0)r0.checked=true}
+  if(q.get('p')&&EQ[q.get('p')])form.elements.quem.value=q.get('p');
+  function quem(){var esc=form.elements.quem.value;if(esc)return esc;var r=form.querySelector('[name=area]:checked');return r?r.dataset.p:'marcos-paladini'}
   function atualiza(){dest.textContent=EQ[quem()].nome}
-  form.addEventListener('change',atualiza); atualiza();
+  form.addEventListener('change',atualiza);atualiza();
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var f=form.elements, nome=f.nome.value.trim(), erro=form.querySelector('.erro');

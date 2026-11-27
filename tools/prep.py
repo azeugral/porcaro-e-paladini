@@ -38,3 +38,16 @@ for i,(f,cx,cy) in enumerate(G,1): crop(f,f'tribuna/t{i}',4/5,cx,cy,w=720)
 from PIL import ImageOps
 for f in ('hero','og'):
     fp=os.path.join(OUT,f+'.webp'); ImageOps.mirror(Image.open(fp)).save(fp,quality=86,method=6)
+
+# ===== multipágina: galerias por advogado (4:5, 720x900) e fotos do escritório =====
+GAL={
+ 'marcos-paladini':[(os.path.join(IG,'209_CzD9bokrHMe_1.jpg'),.55,.5),(os.path.join(IG,'033_DWFMcBxDd8p_1.jpg'),.5,.5),(os.path.join(IG,'266_CkqNcBcrce9.jpg'),.5,.5),(os.path.join(IG,'043_DUdZMmQDvud.jpg'),.5,.35),(os.path.join(IG,'284_ChuWWoyrV9H.jpg'),.42,.55),(os.path.join(IG,'316_B9g-u_SB1aG_2.jpg'),.5,.5)],
+ 'lucas-porcaro':[(os.path.join(L,'001_DOuSEF-kY2U.jpg'),.42,.5),(os.path.join(L,'023_DSdwzYGkZ-N_1.jpg'),.5,.4),(os.path.join(L,'006_Db5zVOFHHm4_15.jpg'),.6,.4),(os.path.join(L,'069_CvqnOEjLF3Y_4.jpg'),.45,.5),(os.path.join(L,'033_DJDMCVIxz25_5.jpg'),.5,.5),(os.path.join(L,'049_C7NaDi7uWDM_v.jpg'),.5,.45)],
+ 'raissa-montesano':[(os.path.join(RA,'010_DQfsK2XiXNE.jpg'),.5,.5),(os.path.join(RA,'013_C7K1s6KLJZZ.jpg'),.5,.5),(os.path.join(RA,'012_C-IibyMuA6e.jpg'),.55,.5),(os.path.join(RA,'018_CrgnD7GumqT_1.jpg'),.5,.5)],
+ 'vanessa-dalapaula':[(os.path.join(V,'110_DMNbDXRMbzv_3.jpg'),.5,.45),(os.path.join(V,'110_DMNbDXRMbzv_1.jpg'),.5,.5),(os.path.join(V,'110_DMNbDXRMbzv_2.jpg'),.5,.5),(os.path.join(V,'039_DZ29caEsKrA.jpg'),.5,.5),(os.path.join(V,'006_DfDkVKcghn2.jpg'),.5,.5),(os.path.join(V,'080_DUKFgB0jLrD_1.jpg'),.5,.5)],
+}
+for slug,fs in GAL.items():
+    os.makedirs(os.path.join(OUT,'equipe',slug),exist_ok=True)
+    for i,(f,cx,cy) in enumerate(fs,1): crop(f,f'equipe/{slug}/g{i}',4/5,cx,cy,w=720)
+crop(os.path.join(V,'006_DfDkVKcghn2.jpg'),'escritorio-2',4/5,cx=.5,w=900)
+crop(os.path.join(V,'080_DUKFgB0jLrD_1.jpg'),'escritorio-3',4/5,cx=.5,w=900)

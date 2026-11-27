@@ -120,8 +120,8 @@ EQUIPE = [
            ('trabalho', 'Gestante pode ser demitida?', 'Sem justa causa, não. A gestante tem estabilidade desde a confirmação da gravidez até cinco meses depois do parto, e a licença-maternidade de 120 dias é garantida pela Constituição.'),
            ('trabalho', 'O uso de EPI é obrigatório?', 'É dever do empregador fornecer o equipamento de proteção e fiscalizar o uso, e direito do trabalhador recebê-lo. A falta de EPI pesa na responsabilidade da empresa quando acontece um acidente.'),
            ('trabalho', 'Cuidadora de idoso pode ser obrigada a cuidar da casa toda?', 'A função da cuidadora é auxiliar o idoso: higiene, alimentação, medicação e locomoção. Limpar a casa e cozinhar para todos pode configurar acúmulo ou desvio de função. E quem trabalha mais de dois dias por semana na mesma casa pode ter vínculo de emprego doméstico.')]),
- dict(slug='aghata', nome='Aghata', curto='Aghata', trat='Aghata', cargo='Estagiária', oab='OAB/MG 59.750-E',
-      card_area='Estagiária de Direito', socio=False, estagiaria=True,
+ dict(slug='agatha-lima', nome='Ágatha Lima', curto='Ágatha', trat='Ágatha', cargo='Estagiária', oab='OAB/MG 59.750-E',
+      card_area='9º período de Direito · FAMINAS', socio=False, estagiaria=True,
       zap='', ig='', foto='aghata', areas=[], lead='', bio=[], frase='', dados=[], gal=[], faq=[]),
 ]
 PESSOA = {p['slug']: p for p in EQUIPE}

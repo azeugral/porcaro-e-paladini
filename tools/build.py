@@ -127,7 +127,7 @@ def card_estag(P, p):
       <span class="pessoa-txt">
         <strong>{p["nome"]}</strong>
         <span class="pessoa-cargo">{p["cargo"]}</span>
-        <span class="pessoa-area">{p["oab"]}</span>
+        <span class="pessoa-area">{p["oab"]}<br>{p["card_area"].replace(" · ", "<br>")}</span>
       </span>
     </div>'''
 

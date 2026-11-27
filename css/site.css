@@ -75,7 +75,7 @@ p{margin:0}
 .n1{grid-column:1;justify-self:end;text-align:right}
 .n2{grid-column:3;justify-self:start;text-align:left}
 .hero-quadro{grid-column:2;grid-row:1/5;margin:0;width:var(--qw);height:var(--qh);padding:10px;background:rgba(232,237,243,.06);border:1px solid rgba(232,237,243,.22);position:relative;z-index:2}
-.hero-quadro img{width:100%;height:100%;object-fit:cover}
+.hero-quadro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,30px);background:radial-gradient(closest-side,rgba(232,237,243,.09),rgba(232,237,243,.03));overflow:hidden}.hero-quadro::after{content:"";position:absolute;inset:10px;border:1px solid rgba(232,237,243,.1);pointer-events:none}.hero-quadro .hero-selo{width:62%;height:auto;opacity:.92;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}.hero-quadro .hero-escrita{width:66%;height:auto;opacity:.6}
 .folhas{display:contents;list-style:none;margin:0;padding:0}
 .folha{position:relative;z-index:2;width:min(100%,250px);background:var(--papel);color:var(--tinta);padding:30px 18px 16px 22px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 18px 40px -22px rgba(0,0,0,.7)}
 .folha::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lacre)}
@@ -262,7 +262,7 @@ mark.g.on::before{opacity:1}
   .hero-nome{display:block;margin-bottom:22px}
   .hero-nome span{display:inline-block;font-size:clamp(42px,min(12vw,18vh),92px);margin:0}
   .hero-quadro{height:auto}
-  .hero-quadro img{aspect-ratio:4/5;height:auto}
+  .hero-quadro{aspect-ratio:4/5;height:auto;width:min(70vw,360px)}
   .fios{display:none}
   .folhas{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(92vw,520px);margin-top:14px}
   .folha{grid-column:auto!important;grid-row:auto!important;justify-self:stretch!important;width:auto;margin:0!important;padding:12px 10px 12px 16px}
@@ -575,4 +575,18 @@ a.ft{display:block}
 @media (max-width:640px){
   .eq-estag{grid-template-columns:minmax(0,calc(50% - 5px))}
   .eq-assoc{margin-bottom:48px}
+}
+
+/* 7 áreas (28/11): 4 + 3 centradas no desktop; última sozinha ocupa a linha inteira em 2 colunas */
+@media (min-width:1024px){
+  .areas{display:flex;flex-wrap:wrap;justify-content:center;max-width:1320px}
+  .areas .area{flex:0 0 calc((100% - 3*clamp(14px,2vw,24px))/4)}
+  .area h3{font-size:23px}
+  .chips.seis{grid-template-columns:repeat(4,1fr)}
+  .chips.seis label:nth-child(5){grid-column:1/2}
+  .chips.seis label:nth-child(n+5){transform:translateX(50%)}
+}
+@media (max-width:1023px){
+  .areas .area:last-child:nth-child(odd){grid-column:1/-1}
+  .chips.seis label:last-child:nth-child(odd){grid-column:1/-1}
 }

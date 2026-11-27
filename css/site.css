@@ -577,14 +577,12 @@ a.ft{display:block}
   .eq-assoc{margin-bottom:48px}
 }
 
-/* 7 áreas (28/11): 4 + 3 centradas no desktop; última sozinha ocupa a linha inteira em 2 colunas */
+/* áreas: 4 por linha no desktop (sobra centrada); última sozinha ocupa a linha inteira em 2 colunas */
 @media (min-width:1024px){
   .areas{display:flex;flex-wrap:wrap;justify-content:center;max-width:1320px}
   .areas .area{flex:0 0 calc((100% - 3*clamp(14px,2vw,24px))/4)}
   .area h3{font-size:23px}
   .chips.seis{grid-template-columns:repeat(4,1fr)}
-  .chips.seis label:nth-child(5){grid-column:1/2}
-  .chips.seis label:nth-child(n+5){transform:translateX(50%)}
 }
 @media (max-width:1023px){
   .areas .area:last-child:nth-child(odd){grid-column:1/-1}

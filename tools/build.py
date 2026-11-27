@@ -7,7 +7,7 @@ from dados import ESC, AREAS, AREA, EQUIPE, PESSOA, FAQ_ESC, TRIBUNA_EVENTOS, AD
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
-NOMES_AREA = {'juri': 'Tribunal do Júri', 'criminal': 'Criminal', 'prisoes': 'Prisões e execução', 'tributario': 'Penal tributário',
+NOMES_AREA = {'juri': 'Tribunal do Júri', 'criminal': 'Criminal', 'prisoes': 'Prisões e execução', 'tributario': 'Penal tributário', 'medico': 'Penal médico',
               'civel': 'Cível', 'empresarial': 'Empresarial', 'trabalho': 'Trabalho', 'escritorio': 'Escritório'}
 MENU = [('escritorio/', 'Escritório', 'escritorio'), ('areas/', 'Áreas de atuação', 'areas'), ('equipe/', 'Equipe', 'equipe'),
         ('tribuna/', 'Tribuna', 'tribuna'), ('duvidas/', 'Dúvidas', 'duvidas')]
@@ -203,7 +203,7 @@ def home():
     fotos = [('marcos-paladini', 1), ('lucas-porcaro', 1), ('raissa-montesano', 1), ('vanessa-dalapaula', 1)]
     trib = '\n'.join(f'    <a class="ft sobe" href="tribuna/"><img src="img/equipe/{s}/g{n}.webp" alt="{PESSOA[s]["nome"]}: {e(PESSOA[s]["gal"][n-1])}" width="720" height="900"></a>' for s, n in fotos)
     return head(P, 'Porcaro e Paladini · Advocacia especializada · Muriaé (MG)',
-                'Porcaro e Paladini Advocacia Especializada: criminal e Tribunal do Júri, penal tributário, cível, empresarial e trabalho. Sede em Muriaé (MG), atuação em todo o Brasil.', 'img/og.webp') + nav(P, 'inicio') + f'''
+                'Porcaro e Paladini Advocacia Especializada: criminal e Tribunal do Júri, penal tributário, penal médico, cível, empresarial e trabalho. Sede em Muriaé (MG), atuação em todo o Brasil.', 'img/og.webp') + nav(P, 'inicio') + f'''
 <!-- HERO: a banca de defesa no eixo, os autos do escritório ligados a ela -->
 <section class="hero" aria-label="Porcaro e Paladini Advocacia Especializada">
   <div class="nevoa" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -339,7 +339,7 @@ def areas():
       <a class="btn btn-escuro btn-largo" href="{P}contato/?area={aid}">Falar sobre {tit.lower() if aid not in ("juri",) else "Tribunal do Júri"}</a>
     </div>
   </article>''')
-    return head(P, 'Áreas de atuação · Porcaro e Paladini', 'Tribunal do Júri, criminal, prisões e execução penal, penal tributário, cível, empresarial e trabalho. Cada área com o advogado responsável.') + nav(P, 'areas') + topo(P, [(None, 'Áreas de atuação')], 'Áreas de atuação', 'Sete frentes, cada uma com quem vive aquela área no dia a dia.') + f'''
+    return head(P, 'Áreas de atuação · Porcaro e Paladini', 'Tribunal do Júri, criminal, prisões e execução penal, penal tributário, penal médico, cível, empresarial e trabalho. Cada área com o advogado responsável.') + nav(P, 'areas') + topo(P, [(None, 'Áreas de atuação')], 'Áreas de atuação', 'Oito frentes, cada uma com quem vive aquela área no dia a dia.') + f'''
 <section class="sec claro">
   <nav class="atalhos sobe" aria-label="Áreas">{"".join(f'<a href="#{a[0]}">{a[1]}</a>' for a in AREAS)}</nav>
   <div class="blocos">
@@ -462,7 +462,7 @@ def duvidas():
     P = '../'
     itens = todas_faq()
     grupos = []
-    for k in ['juri', 'criminal', 'prisoes', 'tributario', 'civel', 'empresarial', 'trabalho', 'escritorio']:
+    for k in ['juri', 'criminal', 'prisoes', 'tributario', 'medico', 'civel', 'empresarial', 'trabalho', 'escritorio']:
         g = [i for i in itens if i[0] == k]
         if not g: continue
         grupos.append(f'  <h2 class="faq-grupo sobe" id="d-{k}">{NOMES_AREA[k]}</h2>\n  <div class="faq">\n{faq_html(g)}\n  </div>')

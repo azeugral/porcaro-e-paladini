@@ -26,6 +26,7 @@ Conteúdo em `tools/dados.py`, modelos em `tools/build.py`: `python -I tools/bui
 ## Pedidos do Marcos (27/11, 19h)
 - Capa sem a foto dele com o Lucas: no quadro do hero fica a logo PP + escrita, até existir foto do time completo.
 - Áreas: sai família e consumidor como frentes; entram Cível em geral (Raíssa, com família e consumidor dentro), Penal tributário (Marcos e Lucas) e Empresarial (Raíssa). "Quatro frentes" = criminal, cível, empresarial e trabalho.
+- Penal médico (Marcos e Lucas) entrou como 8ª área: defesa de médicos e profissionais de saúde.
 - OAB suplementar do Marcos: OAB/RJ 253.421.
 
 ## CONFIRMAR

@@ -32,7 +32,7 @@
   }
   var alvo=hero||topoPag;
   function inicia(){fios();if(alvo)requestAnimationFrame(function(){requestAnimationFrame(function(){alvo.classList.add('pronto')})})}
-  var hi=(quadro||d).querySelector('.hero-quadro img,.pt-foto img');
+  var hi=d.querySelector('.hm-pp,.pt-foto img');
   if(d.fonts&&d.fonts.ready){Promise.all([d.fonts.ready,hi&&hi.decode?hi.decode().catch(function(){}):0]).then(inicia)}else inicia();
   setTimeout(function(){if(alvo&&!alvo.classList.contains('pronto'))inicia()},1200);
   if(svg){var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fios,80)})}

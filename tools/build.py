@@ -36,7 +36,7 @@ def head(P, titulo, desc, pre=None):
 <link rel="apple-touch-icon" href="{P}img/icon-180.png">
 <link rel="preload" href="{P}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{P}fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-{pre_l}<link rel="stylesheet" href="{P}css/site.css">
+{pre_l}<link rel="stylesheet" href="{P}css/site.css?v=20261128">
 </head>
 <body>
 '''
@@ -86,7 +86,7 @@ def rodape(P):
   <figure><img alt=""><figcaption></figcaption></figure>
 </div>
 
-<script src="{P}js/main.js"></script>
+<script src="{P}js/main.js?v=20261128"></script>
 </body>
 </html>
 '''
@@ -204,30 +204,26 @@ def home():
     trib = '\n'.join(f'    <a class="ft sobe" href="tribuna/"><img src="img/equipe/{s}/g{n}.webp" alt="{PESSOA[s]["nome"]}: {e(PESSOA[s]["gal"][n-1])}" width="720" height="900"></a>' for s, n in fotos)
     return head(P, 'Porcaro e Paladini · Advocacia especializada · Muriaé (MG)',
                 'Porcaro e Paladini Advocacia Especializada: criminal e Tribunal do Júri, penal tributário, penal médico, cível, empresarial e trabalho. Sede em Muriaé (MG), atuação em todo o Brasil.', 'img/og.webp') + nav(P, 'inicio') + f'''
-<!-- HERO: a banca de defesa no eixo, os autos do escritório ligados a ela -->
-<section class="hero" aria-label="Porcaro e Paladini Advocacia Especializada">
+<!-- HERO: a marca no eixo (logo + escrita), os quatro dados do escritório numa faixa de autos -->
+<section class="hero hero-marca" aria-label="Porcaro e Paladini Advocacia Especializada">
   <div class="nevoa" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="hero-in">
-    <p class="hero-kicker">Advocacia especializada · Muriaé (MG) · desde 2020</p>
-    <div class="hero-palco">
-      <h1 class="hero-nome"><span class="n1">Porcaro</span><span class="ne"> e </span><span class="n2">Paladini</span></h1>
-      <figure class="hero-quadro">
-        <img class="hero-selo" src="img/orn/pp-gelo.svg" alt="Monograma PP do escritório Porcaro e Paladini" width="624" height="589">
-        <img class="hero-escrita" src="img/orn/escrita-forte-gelo.svg" alt="" aria-hidden="true">
-      </figure>
-      <svg class="fios" aria-hidden="true"><path class="f1"/><path class="f2"/><path class="f3"/><path class="f4"/></svg>
-      <ul class="folhas" aria-label="O escritório em quatro dados">
-        <li class="folha fo1"><span class="fls">fls. 01</span><strong>Desde 2020</strong><span>Sede em Muriaé, atuação em todo o Brasil</span></li>
-        <li class="folha fo2"><span class="fls">fls. 02</span><strong>Tribunal do Júri</strong><span>Banca de defesa em plenários de vários estados</span></li>
-        <li class="folha fo3"><span class="fls">fls. 03</span><strong>Quatro frentes</strong><span>Criminal, cível, empresarial e trabalho</span></li>
-        <li class="folha fo4"><span class="fls">fls. 04</span><strong>Comissões da OAB</strong><span>Júri, penal e carcerário, violência contra a mulher</span></li>
-      </ul>
-    </div>
-    <p class="hero-frase">Uma equipe que estuda cada processo de capa a capa, nos detalhes e nas entrelinhas.</p>
-    <div class="hero-botoes">
+  <div class="hm-in">
+    <p class="hm-kicker"><span><span class="k1">Advocacia especializada</span><span class="ksep"> · </span><span class="k2">Muriaé (MG) · desde 2020</span></span></p>
+    <h1 class="hm-marca">
+      <img class="hm-pp" src="img/orn/pp-gelo.svg" alt="" width="624" height="589">
+      <img class="hm-escrita" src="img/orn/escrita-gelo.svg" alt="Porcaro e Paladini" width="1361" height="168">
+    </h1>
+    <p class="hm-frase">Uma equipe que estuda cada processo de capa a capa, nos detalhes e nas entrelinhas.</p>
+    <div class="hm-botoes">
       <a class="btn btn-claro" href="contato/">Falar com o escritório</a>
       <a class="btn btn-linha" href="equipe/">Conhecer a equipe</a>
     </div>
+    <ul class="hm-dados" aria-label="O escritório em quatro dados">
+      <li><span class="fls">fls. 01</span><strong>Desde 2020</strong><span>Sede em Muriaé, atuação em todo o Brasil</span></li>
+      <li><span class="fls">fls. 02</span><strong>Tribunal do Júri</strong><span>Banca de defesa em plenários de vários estados</span></li>
+      <li><span class="fls">fls. 03</span><strong>Quatro frentes</strong><span>Criminal, cível, empresarial e trabalho</span></li>
+      <li><span class="fls">fls. 04</span><strong>Comissões da OAB</strong><span>Júri, penal e carcerário, violência contra a mulher</span></li>
+    </ul>
   </div>
 </section>
 

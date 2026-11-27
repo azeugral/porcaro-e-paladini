@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Gera todas as páginas do site institucional a partir de tools/dados.py.
 Uso: python tools/build.py  (escreve index.html e as pastas de cada aba na raiz do site)"""
-import os, sys, html
+import os, sys, html, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dados import ESC, AREAS, AREA, EQUIPE, PESSOA, FAQ_ESC, TRIBUNA_EVENTOS, ADV, ESTAG
 
@@ -189,7 +189,15 @@ def todas_faq():
         itens.append((a, q, r, 'Porcaro e Paladini'))
     return itens
 
+DOMINIO = 'https://porcaroepaladini.com.br/'
+PAGINAS = []
+
 def grava(rel, conteudo):
+    url = DOMINIO + rel.replace('index.html', '')
+    PAGINAS.append(url)
+    conteudo = conteudo.replace('<meta name="robots" content="noindex, nofollow">',
+        f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">', 1)
+    conteudo = re.sub(r'<meta property="og:image" content="(?:\.\./)*', f'<meta property="og:image" content="{DOMINIO}', conteudo, count=1)
     fp = os.path.join(RAIZ, rel)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, 'w', encoding='utf-8', newline='\n').write(conteudo)
@@ -552,3 +560,9 @@ if __name__ == '__main__':
     grava('tribuna/index.html', tribuna())
     grava('duvidas/index.html', duvidas())
     grava('contato/index.html', contato())
+    open(os.path.join(RAIZ, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in PAGINAS) + '</urlset>\n')
+    open(os.path.join(RAIZ, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(
+        f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {DOMINIO}sitemap.xml\n')
+    print('ok sitemap.xml + robots.txt')

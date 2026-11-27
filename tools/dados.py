@@ -104,7 +104,7 @@ EQUIPE = [
            ('criminal', 'A medida protetiva vale só contra marido ou ex?', 'Não. O STF decidiu que a medida protetiva vale para toda agressão contra a mulher baseada no gênero, venha de vizinho, colega ou desconhecido, sem exigir vínculo com o agressor.'),
            ('familia', 'Print de conversa vale como prova?', 'Vale, mas pode ser contestado, porque mensagens podem ser editadas. Para garantir a validade, o ideal é registrar o conteúdo em ata notarial, no cartório, ou em plataforma de certificação digital, antes que ele se perca.'),
            ('consumidor', 'Emprestei meu nome para alguém comprar. Quem paga?', 'Quem empresta o nome assume a dívida perante a loja ou o banco, mesmo sem usar o bem. Por isso, antes de emprestar, vale entender o risco; e, se o problema já aconteceu, buscar orientação para cobrar de quem ficou com a compra.')]),
- dict(slug='vanessa-dalapaula', nome='Vanessa Dala Paula', curto='Vanessa', trat='Dra. Vanessa', cargo='Advogada associada', oab='',
+ dict(slug='vanessa-dalapaula', nome='Vanessa Dala Paula', curto='Vanessa', trat='Dra. Vanessa', cargo='Advogada associada', oab='OAB/MG 242.323',
       card_area='Direito do Trabalho', socio=False,
       zap='5532988920936', ig='vanessadalapaula.adv', foto='vanessa', areas=['trabalho'],
       lead='Advogada trabalhista, formada dentro do escritório.',
@@ -120,8 +120,13 @@ EQUIPE = [
            ('trabalho', 'Gestante pode ser demitida?', 'Sem justa causa, não. A gestante tem estabilidade desde a confirmação da gravidez até cinco meses depois do parto, e a licença-maternidade de 120 dias é garantida pela Constituição.'),
            ('trabalho', 'O uso de EPI é obrigatório?', 'É dever do empregador fornecer o equipamento de proteção e fiscalizar o uso, e direito do trabalhador recebê-lo. A falta de EPI pesa na responsabilidade da empresa quando acontece um acidente.'),
            ('trabalho', 'Cuidadora de idoso pode ser obrigada a cuidar da casa toda?', 'A função da cuidadora é auxiliar o idoso: higiene, alimentação, medicação e locomoção. Limpar a casa e cozinhar para todos pode configurar acúmulo ou desvio de função. E quem trabalha mais de dois dias por semana na mesma casa pode ter vínculo de emprego doméstico.')]),
+ dict(slug='aghata', nome='Aghata', curto='Aghata', trat='Aghata', cargo='Estagiária', oab='OAB/MG 59.750-E',
+      card_area='Estagiária de Direito', socio=False, estagiaria=True,
+      zap='', ig='', foto='aghata', areas=[], lead='', bio=[], frase='', dados=[], gal=[], faq=[]),
 ]
 PESSOA = {p['slug']: p for p in EQUIPE}
+ADV = [p for p in EQUIPE if not p.get('estagiaria')]
+ESTAG = [p for p in EQUIPE if p.get('estagiaria')]
 
 FAQ_ESC = [('escritorio', 'Vocês atendem fora de Muriaé?', 'Sim. A sede fica em Muriaé (MG), mas a equipe atua em todo o país, com júris, audiências e despachos em outros estados.'),
            ('escritorio', 'A família pode procurar o escritório por quem está preso?', 'Pode e costuma ser assim: quem está preso não consegue ligar. Um familiar faz o primeiro contato, conta o que sabe e a defesa vai atrás do processo.')]

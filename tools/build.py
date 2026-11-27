@@ -3,7 +3,7 @@
 Uso: python tools/build.py  (escreve index.html e as pastas de cada aba na raiz do site)"""
 import os, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dados import ESC, AREAS, AREA, EQUIPE, PESSOA, FAQ_ESC, TRIBUNA_EVENTOS
+from dados import ESC, AREAS, AREA, EQUIPE, PESSOA, FAQ_ESC, TRIBUNA_EVENTOS, ADV, ESTAG
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
@@ -65,7 +65,7 @@ def nav(P, ativo):
 '''
 
 def rodape(P):
-    eq = '\n'.join(f'    <li><a href="{P}equipe/{p["slug"]}/">{p["nome"]}</a> · {p["oab"] or "advogada"}</li>' for p in EQUIPE)
+    eq = '\n'.join(f'    <li><a href="{P}equipe/{p["slug"]}/">{p["nome"]}</a> · {p["oab"] or "advogada"}</li>' for p in ADV)
     pags = ' · '.join(f'<a href="{P}{h}">{t}</a>' for h, t, k in MENU)
     return f'''</main>
 
@@ -121,6 +121,16 @@ def cta(P, titulo='Fale com o escritório', texto='Escolha o assunto e a mensage
 </section>
 '''
 
+def card_estag(P, p):
+    return f'''    <div class="pessoa pessoa-estag sobe">
+      <span class="pessoa-foto"><img src="{P}img/equipe/{p["foto"]}.webp" alt="Retrato de {p["nome"]}" width="800" height="1000"></span>
+      <span class="pessoa-txt">
+        <strong>{p["nome"]}</strong>
+        <span class="pessoa-cargo">{p["cargo"]}</span>
+        <span class="pessoa-area">{p["oab"]}</span>
+      </span>
+    </div>'''
+
 def card_pessoa(P, p, tag='a'):
     return f'''    <a class="pessoa sobe" href="{P}equipe/{p["slug"]}/">
       <span class="pessoa-foto"><img src="{P}img/equipe/{p["foto"]}.webp" alt="Retrato de {p["nome"]}" width="800" height="1000"></span>
@@ -133,8 +143,9 @@ def card_pessoa(P, p, tag='a'):
     </a>'''
 
 def grade_equipe(P):
-    soc = '\n'.join(card_pessoa(P, p) for p in EQUIPE if p['socio'])
-    ass = '\n'.join(card_pessoa(P, p) for p in EQUIPE if not p['socio'])
+    soc = '\n'.join(card_pessoa(P, p) for p in ADV if p['socio'])
+    ass = '\n'.join(card_pessoa(P, p) for p in ADV if not p['socio'])
+    est = '\n'.join(card_estag(P, p) for p in ESTAG)
     return f'''  <p class="eq-rot sobe">Sócios</p>
   <div class="eq eq-socios">
 {soc}
@@ -142,6 +153,10 @@ def grade_equipe(P):
   <p class="eq-rot sobe">Associadas</p>
   <div class="eq eq-assoc">
 {ass}
+  </div>
+  <p class="eq-rot sobe">Estagiária</p>
+  <div class="eq eq-estag">
+{est}
   </div>'''
 
 def quem_area(P, slugs):
@@ -351,7 +366,7 @@ def pessoa(p):
     dd = '\n'.join(f'        <li>{d}</li>' for d in p['dados'])
     ar = ''.join(f'<a href="{P}areas/#{a}">{AREA[a][1]}</a>' for a in p['areas'])
     fq = faq_html([(a, q, r, None) for a, q, r in p['faq']], quem=False)
-    outros = '\n'.join(card_pessoa(P, o) for o in EQUIPE if o['slug'] != s)
+    outros = '\n'.join(card_pessoa(P, o) for o in ADV if o['slug'] != s)
     oab = f'<span class="pt-oab">{p["oab"]}</span>' if p['oab'] else ''
     return head(P, f'{p["nome"]} · {p["cargo"]} · Porcaro e Paladini', f'{p["nome"]}, {p["cargo"].lower()} do Porcaro e Paladini. {p["lead"]}', f'img/equipe/{p["foto"]}.webp') + nav(P, 'equipe') + f'''
 <section class="topo-pag topo-pessoa">
@@ -464,9 +479,9 @@ def contato():
     for aid, tit, *_r in AREAS:
         quem = AREA[aid][6][0]
         chips.append(f'        <label><input type="radio" name="area" value="{tit}" data-a="{aid}" data-p="{quem}"{" checked" if aid == "criminal" else ""}><span>{tit}</span></label>')
-    ops = '\n'.join(f'          <option value="{p["slug"]}">{p["nome"]}</option>' for p in EQUIPE)
-    perfis = '\n'.join(f'      <li><a href="{zap(p)}" target="_blank" rel="noopener"><img src="{P}img/equipe/{p["foto"]}.webp" alt="" width="800" height="1000"><span><strong>{p["nome"]}</strong>WhatsApp direto</span></a></li>' for p in EQUIPE)
-    eq_json = '{' + ','.join(f'"{p["slug"]}":{{"zap":"{p["zap"]}","trat":"{p["trat"]}","nome":"{p["nome"]}"}}' for p in EQUIPE) + '}'
+    ops = '\n'.join(f'          <option value="{p["slug"]}">{p["nome"]}</option>' for p in ADV)
+    perfis = '\n'.join(f'      <li><a href="{zap(p)}" target="_blank" rel="noopener"><img src="{P}img/equipe/{p["foto"]}.webp" alt="" width="800" height="1000"><span><strong>{p["nome"]}</strong>WhatsApp direto</span></a></li>' for p in ADV)
+    eq_json = '{' + ','.join(f'"{p["slug"]}":{{"zap":"{p["zap"]}","trat":"{p["trat"]}","nome":"{p["nome"]}"}}' for p in ADV) + '}'
     return head(P, 'Contato · Porcaro e Paladini', 'Fale com o Porcaro e Paladini pelo WhatsApp do advogado da área ou pelo telefone (32) 2020-1045. Rua Alcir Pires Vermelho, 360, Muriaé (MG).') + nav(P, 'contato') + topo(P, [(None, 'Contato')], 'Fale com o escritório', 'Escolha o assunto e a mensagem sai pronta no WhatsApp de quem cuida dele. Conte o essencial; os detalhes ficam para a conversa.') + f'''
 <section class="sec claro" id="contato">
   <img class="orn orn-pp-esq" src="{P}img/orn/pp-tinta.svg" alt="" aria-hidden="true">
@@ -535,7 +550,7 @@ if __name__ == '__main__':
     grava('escritorio/index.html', escritorio())
     grava('areas/index.html', areas())
     grava('equipe/index.html', equipe())
-    for p in EQUIPE:
+    for p in ADV:
         grava(f'equipe/{p["slug"]}/index.html', pessoa(p))
     grava('tribuna/index.html', tribuna())
     grava('duvidas/index.html', duvidas())

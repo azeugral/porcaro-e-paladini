@@ -565,3 +565,14 @@ a.ft{display:block}
   .pt-bt{width:100%}
   .atalhos a{font-size:13px;padding:8px 12px}
 }
+
+/* estagiária: card sem página própria */
+.eq-assoc{margin-bottom:clamp(56px,7vw,88px)}
+.eq-estag{grid-template-columns:minmax(0,280px)}
+.pessoa-estag{cursor:default}
+.pessoa-estag .pessoa-txt{padding-bottom:24px}
+.eq-estag .pessoa-txt strong{font-size:clamp(21px,1.7vw,24px)}
+@media (max-width:640px){
+  .eq-estag{grid-template-columns:minmax(0,calc(50% - 5px))}
+  .eq-assoc{margin-bottom:48px}
+}

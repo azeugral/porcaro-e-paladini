@@ -20,10 +20,10 @@ Conteúdo em `tools/dados.py`, modelos em `tools/build.py`: `python -I tools/bui
 - Endereço: Rua Alcir Pires Vermelho, 360, salas 201 e 202, São Francisco, Muriaé.
 - Juiz de Fora: desconsiderar (saiu do site).
 - Áreas: violência contra a mulher entra no criminal (vai para o Marcos); consumidor com a Raíssa; Vanessa só trabalho.
-- OAB da Raíssa: OAB/MG 215.640.
-- A moça da foto com a estátua da Justiça é a Agatha, estagiária (fora do site por enquanto).
+- OAB da Raíssa: OAB/MG 215.640. OAB da Vanessa: OAB/MG 242.323.
+- Aghata, estagiária (OAB/MG 59.750-E): entra na Equipe com card próprio, sem página nem WhatsApp. Retrato original em `_ref/equipe/aghata/`.
 
 ## CONFIRMAR
 - Thalya Souza: dados e foto direto com ela (pedir o número ao Marcos).
-- OAB da Vanessa.
+- Sobrenome da Aghata (no site aparece só "Aghata").
 - Fotos do escritório: serão trocadas pelas que o escritório mandar.

@@ -16,10 +16,14 @@ Mesma identidade e formato da prévia pessoal do Marcos (azul-noite, gelo, verme
 ## Como gerar
 Conteúdo em `tools/dados.py`, modelos em `tools/build.py`: `python -I tools/build.py` regrava todas as páginas. Fotos: `tools/prep.py` (hero espelhado de propósito: Lucas do lado de "Porcaro").
 
+## Confirmado pelo Marcos (27/11)
+- Endereço: Rua Alcir Pires Vermelho, 360, salas 201 e 202, São Francisco, Muriaé.
+- Juiz de Fora: desconsiderar (saiu do site).
+- Áreas: violência contra a mulher entra no criminal (vai para o Marcos); consumidor com a Raíssa; Vanessa só trabalho.
+- OAB da Raíssa: OAB/MG 215.640.
+- A moça da foto com a estátua da Justiça é a Agatha, estagiária (fora do site por enquanto).
+
 ## CONFIRMAR
-- Thalya Souza: ela vai mandar dados e foto (perfil privado); ganha página quando chegar.
-- Endereço: Rua Alcir Pires Vermelho, 360, salas 201 e 202, São Francisco, Muriaé (post do Lucas, jun/2024). A Praça São Paulo 109 era o antigo.
-- Juiz de Fora: a Raíssa divulga sala própria (Rua Leopoldo Schmidt, 200/1501). Unidade do escritório ou não?
-- OAB da Vanessa e da Raíssa (números).
-- Roteamento do formulário (criminal, júri e prisões → Marcos; família e violência → Raíssa; trabalho/consumidor → Vanessa) e se o fixo tem WhatsApp.
-- Fotos do escritório: serão trocadas pelas que o escritório vai mandar.
+- Thalya Souza: dados e foto direto com ela (pedir o número ao Marcos).
+- OAB da Vanessa.
+- Fotos do escritório: serão trocadas pelas que o escritório mandar.

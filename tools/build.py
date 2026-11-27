@@ -8,7 +8,7 @@ from dados import ESC, AREAS, AREA, EQUIPE, PESSOA, FAQ_ESC, TRIBUNA_EVENTOS
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 NOMES_AREA = {'juri': 'Tribunal do Júri', 'criminal': 'Criminal', 'prisoes': 'Prisões e execução', 'familia': 'Família',
-              'violencia': 'Violência contra a mulher', 'trabalho': 'Trabalho e consumidor', 'escritorio': 'Escritório'}
+              'consumidor': 'Consumidor', 'trabalho': 'Trabalho', 'escritorio': 'Escritório'}
 MENU = [('escritorio/', 'Escritório', 'escritorio'), ('areas/', 'Áreas de atuação', 'areas'), ('equipe/', 'Equipe', 'equipe'),
         ('tribuna/', 'Tribuna', 'tribuna'), ('duvidas/', 'Dúvidas', 'duvidas')]
 
@@ -188,7 +188,7 @@ def home():
     fotos = [('marcos-paladini', 1), ('lucas-porcaro', 1), ('raissa-montesano', 1), ('vanessa-dalapaula', 1)]
     trib = '\n'.join(f'    <a class="ft sobe" href="tribuna/"><img src="img/equipe/{s}/g{n}.webp" alt="{PESSOA[s]["nome"]}: {e(PESSOA[s]["gal"][n-1])}" width="720" height="900"></a>' for s, n in fotos)
     return head(P, 'Porcaro e Paladini · Advocacia especializada · Muriaé (MG)',
-                'Porcaro e Paladini Advocacia Especializada: criminal e Tribunal do Júri, família, violência contra a mulher, trabalho e consumidor. Sede em Muriaé (MG), atuação em todo o Brasil.', 'img/hero.webp') + nav(P, 'inicio') + f'''
+                'Porcaro e Paladini Advocacia Especializada: criminal e Tribunal do Júri, família, consumidor e trabalho. Sede em Muriaé (MG), atuação em todo o Brasil.', 'img/hero.webp') + nav(P, 'inicio') + f'''
 <!-- HERO: a banca de defesa no eixo, os autos do escritório ligados a ela -->
 <section class="hero" aria-label="Porcaro e Paladini Advocacia Especializada">
   <div class="nevoa" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -203,7 +203,7 @@ def home():
       <ul class="folhas" aria-label="O escritório em quatro dados">
         <li class="folha fo1"><span class="fls">fls. 01</span><strong>Desde 2020</strong><span>Sede em Muriaé, atuação em todo o Brasil</span></li>
         <li class="folha fo2"><span class="fls">fls. 02</span><strong>Tribunal do Júri</strong><span>Banca de defesa em plenários de vários estados</span></li>
-        <li class="folha fo3"><span class="fls">fls. 03</span><strong>Quatro frentes</strong><span>Criminal, família, trabalho e consumidor</span></li>
+        <li class="folha fo3"><span class="fls">fls. 03</span><strong>Quatro frentes</strong><span>Criminal, família, consumidor e trabalho</span></li>
         <li class="folha fo4"><span class="fls">fls. 04</span><strong>Comissões da OAB</strong><span>Júri, penal e carcerário, violência contra a mulher</span></li>
       </ul>
     </div>
@@ -231,7 +231,7 @@ def home():
   <img class="orn orn-pp-dir" src="img/orn/pp-tinta.svg" alt="" aria-hidden="true">
   <div class="cab sobe">
     <h2>Quem cuida do seu caso</h2>
-    <p>Dois sócios dedicados à defesa criminal e ao Júri, e advogadas à frente da família, do trabalho e do consumidor.</p>
+    <p>Dois sócios dedicados à defesa criminal e ao Júri, e advogadas à frente da família, do consumidor e do trabalho.</p>
   </div>
 {grade_equipe(P)}
 </section>
@@ -251,7 +251,7 @@ def home():
 # ---------------- ESCRITÓRIO ----------------
 def escritorio():
     P = '../'
-    return head(P, 'O escritório · Porcaro e Paladini', 'Porcaro e Paladini Advocacia: fundado em 2020 em Muriaé (MG) por Lucas Porcaro e Marcos Paladini. Sede, atendimento e como trabalhamos.') + nav(P, 'escritorio') + topo(P, [(None, 'Escritório')], 'O escritório', 'Fundado em 2020 por dois advogados criminalistas. Hoje, uma equipe que cuida também da família, do trabalho e do consumidor.') + f'''
+    return head(P, 'O escritório · Porcaro e Paladini', 'Porcaro e Paladini Advocacia: fundado em 2020 em Muriaé (MG) por Lucas Porcaro e Marcos Paladini. Sede, atendimento e como trabalhamos.') + nav(P, 'escritorio') + topo(P, [(None, 'Escritório')], 'O escritório', 'Fundado em 2020 por dois advogados criminalistas. Hoje, uma equipe que cuida também da família, do consumidor e do trabalho.') + f'''
 <section class="sec claro">
   <img class="orn orn-esc-base" src="{P}img/orn/escrita-tinta.svg" alt="" aria-hidden="true">
   <div class="esc">
@@ -259,7 +259,7 @@ def escritorio():
     <div class="esc-info sobe">
       <h2 class="h2-esq">Nossa história</h2>
       <p>O Porcaro e Paladini nasceu em 2020, da união de Lucas Porcaro e Marcos Paladini, dois advogados com a vida dedicada à defesa criminal e ao Tribunal do Júri. Lucas vem de uma família de advogados; Marcos, da tribuna do Júri desde 2014.</p>
-      <p>A banca de defesa ganhou plenários em vários estados, congressos do Júri e os tribunais superiores. Com o tempo, a equipe cresceu: a Dra. Raíssa Montesano trouxe a atuação em família e no enfrentamento à violência contra a mulher, e a Dra. Vanessa Dala Paula, formada dentro do escritório, assumiu as causas de trabalho e consumidor.</p>
+      <p>A banca de defesa ganhou plenários em vários estados, congressos do Júri e os tribunais superiores. Com o tempo, a equipe cresceu: a Dra. Raíssa Montesano trouxe a atuação em família e no consumidor, e a Dra. Vanessa Dala Paula, formada dentro do escritório, assumiu as causas trabalhistas.</p>
       <p>Em 2024 o escritório se mudou para a sede atual, no Bairro São Francisco, em Muriaé, pensada para o conforto e a privacidade de quem chega.</p>
       <blockquote>"O tribunal do júri não permite amadorismo. É a vida humana em jogo, tratamos da liberdade."</blockquote>
     </div>
@@ -323,7 +323,7 @@ def areas():
       <a class="btn btn-escuro btn-largo" href="{P}contato/?area={aid}">Falar sobre {tit.lower() if aid not in ("juri",) else "Tribunal do Júri"}</a>
     </div>
   </article>''')
-    return head(P, 'Áreas de atuação · Porcaro e Paladini', 'Tribunal do Júri, criminal, prisões e execução penal, família, violência contra a mulher, trabalho e consumidor. Cada área com o advogado responsável.') + nav(P, 'areas') + topo(P, [(None, 'Áreas de atuação')], 'Áreas de atuação', 'Seis frentes, cada uma com quem vive aquela área no dia a dia.') + f'''
+    return head(P, 'Áreas de atuação · Porcaro e Paladini', 'Tribunal do Júri, criminal, prisões e execução penal, família, consumidor e trabalho. Cada área com o advogado responsável.') + nav(P, 'areas') + topo(P, [(None, 'Áreas de atuação')], 'Áreas de atuação', 'Seis frentes, cada uma com quem vive aquela área no dia a dia.') + f'''
 <section class="sec claro">
   <nav class="atalhos sobe" aria-label="Áreas">{"".join(f'<a href="#{a[0]}">{a[1]}</a>' for a in AREAS)}</nav>
   <div class="blocos">
@@ -335,7 +335,7 @@ def areas():
 # ---------------- EQUIPE ----------------
 def equipe():
     P = '../'
-    return head(P, 'Equipe · Porcaro e Paladini', 'Conheça os advogados do Porcaro e Paladini: Marcos Paladini, Lucas Porcaro, Raíssa Montesano e Vanessa Dala Paula.') + nav(P, 'equipe') + topo(P, [(None, 'Equipe')], 'Equipe', 'Dois sócios dedicados à defesa criminal e ao Júri, e advogadas à frente da família, do trabalho e do consumidor.') + f'''
+    return head(P, 'Equipe · Porcaro e Paladini', 'Conheça os advogados do Porcaro e Paladini: Marcos Paladini, Lucas Porcaro, Raíssa Montesano e Vanessa Dala Paula.') + nav(P, 'equipe') + topo(P, [(None, 'Equipe')], 'Equipe', 'Dois sócios dedicados à defesa criminal e ao Júri, e advogadas à frente da família, do consumidor e do trabalho.') + f'''
 <section class="sec claro">
   <img class="orn orn-pp-dir" src="{P}img/orn/pp-tinta.svg" alt="" aria-hidden="true">
 {grade_equipe(P)}
@@ -446,7 +446,7 @@ def duvidas():
     P = '../'
     itens = todas_faq()
     grupos = []
-    for k in ['juri', 'criminal', 'prisoes', 'violencia', 'familia', 'trabalho', 'escritorio']:
+    for k in ['juri', 'criminal', 'prisoes', 'familia', 'consumidor', 'trabalho', 'escritorio']:
         g = [i for i in itens if i[0] == k]
         if not g: continue
         grupos.append(f'  <h2 class="faq-grupo sobe" id="d-{k}">{NOMES_AREA[k]}</h2>\n  <div class="faq">\n{faq_html(g)}\n  </div>')

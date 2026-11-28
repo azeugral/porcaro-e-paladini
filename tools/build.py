@@ -14,8 +14,8 @@ MENU = [('escritorio/', 'Escritório', 'escritorio'), ('areas/', 'Áreas de atua
 
 def zap(p, msg=None):
     from urllib.parse import quote
-    msg = msg or f'Olá, {p["trat"]}! Vim pelo site do Porcaro e Paladini e gostaria de conversar sobre um caso.'
-    return f'https://wa.me/{p["zap"]}?text={quote(msg)}'
+    msg = msg or f'Olá! Vim pelo site do Porcaro e Paladini e gostaria de falar com {p["trat"]} sobre um caso.'
+    return f'https://wa.me/{ESC["zap"]}?text={quote(msg)}'
 
 def head(P, titulo, desc, pre=None):
     pre_l = f'<link rel="preload" href="{P}{pre}" as="image">\n' if pre else ''
@@ -86,7 +86,7 @@ def rodape(P):
   <figure><img alt=""><figcaption></figcaption></figure>
 </div>
 
-<script src="{P}js/main.js?v=20261128"></script>
+<script src="{P}js/main.js?v=20261128b"></script>
 </body>
 </html>
 '''
@@ -104,7 +104,7 @@ def topo(P, trilha, titulo, texto):
 </section>
 '''
 
-def cta(P, titulo='Fale com o escritório', texto='Escolha o assunto e a mensagem sai pronta no WhatsApp de quem cuida dele.', cls='escuro'):
+def cta(P, titulo='Fale com o escritório', texto='Escolha o assunto e a mensagem sai pronta no WhatsApp do escritório, que encaminha ao advogado da área.', cls='escuro'):
     btn2 = 'btn-linha' if cls == 'escuro' else 'btn-linha-esc'
     btn1 = 'btn-claro' if cls == 'escuro' else 'btn-escuro'
     return f'''
@@ -116,7 +116,7 @@ def cta(P, titulo='Fale com o escritório', texto='Escolha o assunto e a mensage
   </div>
   <div class="cta-bt sobe">
     <a class="btn {btn1}" href="{P}contato/">Enviar mensagem</a>
-    <a class="btn {btn2}" href="tel:{ESC["fixo_tel"]}">Ligar {ESC["fixo"]}</a>
+    <a class="btn {btn2}" href="https://wa.me/{ESC["zap"]}" target="_blank" rel="noopener">WhatsApp {ESC["fixo"]}</a>
   </div>
 </section>
 '''
@@ -292,7 +292,7 @@ def escritorio():
     <p>Do primeiro contato à última audiência, sempre com o advogado da área.</p>
   </div>
   <ol class="passos passos-esc">
-    <li class="passo sobe"><span>01</span><strong>Primeiro contato</strong>Pelo WhatsApp de quem cuida do assunto ou pelo telefone do escritório.</li>
+    <li class="passo sobe"><span>01</span><strong>Primeiro contato</strong>Pelo WhatsApp ou pelo telefone do escritório, que encaminha ao advogado da área.</li>
     <li class="passo sobe"><span>02</span><strong>Leitura do caso</strong>Documentos e processo lidos de capa a capa, nos detalhes e nas entrelinhas.</li>
     <li class="passo sobe"><span>03</span><strong>Estratégia explicada</strong>Você entende o cenário, os riscos e o que pode ser feito.</li>
     <li class="passo sobe"><span>04</span><strong>Acompanhamento</strong>Presença em cada ato, da delegacia ao plenário, em todo o Brasil.</li>
@@ -313,7 +313,7 @@ def escritorio():
     <ul class="contatos">
       <li><span>Endereço</span><p>{ESC["end1"]}<br>{ESC["end2"]}</p></li>
       <li><span>Telefone</span><a class="lnk" href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a></li>
-      <li><span>WhatsApp</span><a class="lnk" href="{P}contato/">Direto com o advogado da área</a></li>
+      <li><span>WhatsApp</span><a class="lnk" href="https://wa.me/{ESC["zap"]}" target="_blank" rel="noopener">{ESC["fixo"]}</a></li>
     </ul>
     <div class="mapa">
       <iframe title="Mapa do escritório em Muriaé" src="https://maps.google.com/maps?q={ESC["mapa"]}&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -485,13 +485,13 @@ def contato():
         quem = AREA[aid][6][0]
         chips.append(f'        <label><input type="radio" name="area" value="{tit}" data-a="{aid}" data-p="{quem}"{" checked" if aid == "criminal" else ""}><span>{tit}</span></label>')
     ops = '\n'.join(f'          <option value="{p["slug"]}">{p["nome"]}</option>' for p in ADV)
-    perfis = '\n'.join(f'      <li><a href="{zap(p)}" target="_blank" rel="noopener"><img src="{P}img/equipe/{p["foto"]}.webp" alt="" width="800" height="1000"><span><strong>{p["nome"]}</strong>WhatsApp direto</span></a></li>' for p in ADV)
+    perfis = '\n'.join(f'      <li><a href="{zap(p)}" target="_blank" rel="noopener"><img src="{P}img/equipe/{p["foto"]}.webp" alt="" width="800" height="1000"><span><strong>{p["nome"]}</strong>Pelo WhatsApp do escritório</span></a></li>' for p in ADV)
     eq_json = '{' + ','.join(f'"{p["slug"]}":{{"zap":"{p["zap"]}","trat":"{p["trat"]}","nome":"{p["nome"]}"}}' for p in ADV) + '}'
-    return head(P, 'Contato · Porcaro e Paladini', 'Fale com o Porcaro e Paladini pelo WhatsApp do advogado da área ou pelo telefone (32) 2020-1045. Rua Alcir Pires Vermelho, 360, Muriaé (MG).') + nav(P, 'contato') + topo(P, [(None, 'Contato')], 'Fale com o escritório', 'Escolha o assunto e a mensagem sai pronta no WhatsApp de quem cuida dele. Conte o essencial; os detalhes ficam para a conversa.') + f'''
+    return head(P, 'Contato · Porcaro e Paladini', 'Fale com o Porcaro e Paladini pelo WhatsApp e telefone (32) 2020-1045. Rua Alcir Pires Vermelho, 360, Muriaé (MG).') + nav(P, 'contato') + topo(P, [(None, 'Contato')], 'Fale com o escritório', 'Escolha o assunto e a mensagem sai pronta no WhatsApp do escritório, que encaminha a quem cuida dele. Conte o essencial; os detalhes ficam para a conversa.') + f'''
 <section class="sec claro" id="contato">
   <img class="orn orn-pp-esq" src="{P}img/orn/pp-tinta.svg" alt="" aria-hidden="true">
   <img class="orn orn-pp-dir2" src="{P}img/orn/pp-tinta.svg" alt="" aria-hidden="true">
-  <form class="form sobe" id="form" novalidate data-eq='{eq_json}'>
+  <form class="form sobe" id="form" novalidate data-eq='{eq_json}' data-zap="{ESC["zap"]}">
     <div class="campo">
       <label for="f-nome">Seu nome</label>
       <input id="f-nome" name="nome" type="text" autocomplete="name" required>
@@ -528,7 +528,7 @@ def contato():
       <label for="f-txt">Conte o essencial</label>
       <textarea id="f-txt" name="txt" rows="4" placeholder="O que aconteceu, quando, e se já existe número de processo."></textarea>
     </div>
-    <p class="destino">A mensagem vai para <strong id="destino">Marcos Paladini</strong></p>
+    <p class="destino">A mensagem vai para o WhatsApp do escritório, aos cuidados de <strong id="destino">Marcos Paladini</strong></p>
     <button class="btn btn-escuro btn-largo" type="submit">Enviar pelo WhatsApp</button>
     <p class="form-nota">A mensagem abre no seu WhatsApp para você revisar antes de enviar.</p>
   </form>
@@ -543,7 +543,7 @@ def contato():
 {perfis}
   </ul>
   <ul class="contatos contatos-esc sobe">
-    <li><span>Telefone</span><a href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a></li>
+    <li><span>Telefone e WhatsApp</span><a href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a></li>
     <li><span>Endereço</span><p>{ESC["end1"]} · {ESC["end2"]}</p></li>
   </ul>
 </section>

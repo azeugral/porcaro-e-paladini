@@ -3,7 +3,7 @@
 
 ESC = {
     'nome': 'Porcaro e Paladini',
-    'fixo': '(32) 2020-1045', 'fixo_tel': '+553220201045',
+    'fixo': '(32) 2020-1045', 'fixo_tel': '+553220201045', 'zap': '553220201045',
     'end1': 'Rua Alcir Pires Vermelho, 360 · salas 201 e 202',
     'end2': 'Bairro São Francisco · Muriaé (MG)',
     'mapa': 'Rua%20Alcir%20Pires%20Vermelho%2C%20360%2C%20S%C3%A3o%20Francisco%2C%20Muria%C3%A9%20MG',

@@ -58,7 +58,7 @@
   lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.lb-x'))fechaLb()});
   addEventListener('keydown',function(e){if(e.key==='Escape'){if(!lb.hidden)fechaLb();if(!gav.hidden)fecha()}});
 
-  /* formulário → WhatsApp de quem cuida do assunto */
+  /* formulário → WhatsApp do escritório, indicando quem cuida do assunto */
   var form=d.getElementById('form');
   if(!form)return;
   var EQ=JSON.parse(form.dataset.eq), dest=d.getElementById('destino');
@@ -74,13 +74,14 @@
     if(!nome){erro.hidden=false;f.nome.focus();return}
     erro.hidden=true;
     var p=EQ[quem()], area=(form.querySelector('[name=area]:checked')||{}).value;
-    var linhas=['Olá, '+p.trat+'! Sou *'+nome+'* e preciso de orientação do escritório.',''];
+    var linhas=['Olá! Sou *'+nome+'* e preciso de orientação do escritório.',''];
     if(area)linhas.push('*Assunto:* '+area);
+    linhas.push('*Falar com:* '+p.nome);
     if(f.cidade.value.trim())linhas.push('*Cidade/comarca:* '+f.cidade.value.trim());
     linhas.push('*Urgência:* '+f.urg.value);
     if(f.txt.value.trim())linhas.push('','*O que aconteceu:* '+f.txt.value.trim());
     linhas.push('','(mensagem enviada pelo site do Porcaro e Paladini)');
-    window.open('https://wa.me/'+p.zap+'?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
+    window.open('https://wa.me/'+form.dataset.zap+'?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
   });
   form.elements.nome.addEventListener('input',function(){form.querySelector('.erro').hidden=true});
 })();

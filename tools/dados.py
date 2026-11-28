@@ -138,6 +138,16 @@ EQUIPE = [
       zap='', ig='', foto='aghata', areas=[], lead='', bio=[], frase='', dados=[], gal=[], faq=[]),
 ]
 PESSOA = {p['slug']: p for p in EQUIPE}
+
+# fotos tiradas do site a pedido (slug, nº da foto em img/equipe/<slug>/gN.webp)
+FORA = {('vanessa-dalapaula', 1)}
+# máximo de fotos por pessoa (mantém as grades pares)
+MAX_FOTOS = {'vanessa-dalapaula': 4}
+
+def fotos_de(p):
+    '''[(n, legenda)] das fotos que aparecem no site'''
+    l = [(n, c) for n, c in enumerate(p['gal'], 1) if (p['slug'], n) not in FORA]
+    return l[:MAX_FOTOS.get(p['slug'], len(l))]
 ADV = [p for p in EQUIPE if not p.get('estagiaria')]
 ESTAG = [p for p in EQUIPE if p.get('estagiaria')]
 

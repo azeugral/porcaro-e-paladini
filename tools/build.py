@@ -3,7 +3,7 @@
 Uso: python tools/build.py  (escreve index.html e as pastas de cada aba na raiz do site)"""
 import os, sys, html, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from dados import ESC, AREAS, AREA, EQUIPE, PESSOA, FAQ_ESC, TRIBUNA_EVENTOS, ADV, ESTAG, fotos_de
+from dados import ESC, AREAS, AREA, EQUIPE, PESSOA, FAQ_ESC, TRIBUNA_EVENTOS, ADV, ESTAG, fotos_de, FORA, TRIBUNA_MAX
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
@@ -208,7 +208,7 @@ CAPA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'capa.html'
 # ---------------- HOME ----------------
 def home():
     P = ''
-    fotos = [(s, fotos_de(PESSOA[s])[0][0]) for s in ('marcos-paladini', 'lucas-porcaro', 'raissa-montesano', 'vanessa-dalapaula')]
+    fotos = [(s, 1) for s in ('marcos-paladini', 'lucas-porcaro', 'raissa-montesano', 'vanessa-dalapaula') if (s, 1) not in FORA]
     trib = '\n'.join(f'    <a class="ft sobe" href="tribuna/"><img src="img/equipe/{s}/g{n}.webp" alt="{PESSOA[s]["nome"]}: {e(PESSOA[s]["gal"][n-1])}" width="720" height="900"></a>' for s, n in fotos)
     return head(P, 'Porcaro e Paladini · Advocacia especializada · Muriaé (MG)',
                 'Porcaro e Paladini Advocacia Especializada: criminal e Tribunal do Júri, penal tributário, penal médico, cível, empresarial, trabalho e previdenciário. Sede em Muriaé (MG), atuação em todo o Brasil.', 'img/og.webp') + nav(P, 'inicio') + f'''
@@ -444,11 +444,11 @@ def pessoa(p):
 def tribuna():
     P = '../'
     ordem = []
-    listas = {p['slug']: fotos_de(p) for p in EQUIPE}
     for i in range(6):
         for p in EQUIPE:
-            if i < len(listas[p['slug']]):
-                ordem.append((p, listas[p['slug']][i][0]))
+            n = i + 1
+            if n <= len(p['gal']) and n <= TRIBUNA_MAX.get(p['slug'], 6) and (p['slug'], n) not in FORA:
+                ordem.append((p, n))
     fts = '\n'.join(f'    <button class="ft sobe" type="button" data-legenda="{e(p["nome"] + " · " + p["gal"][i-1])}"><img src="{P}img/equipe/{p["slug"]}/g{i}.webp" alt="{e(p["nome"] + ": " + p["gal"][i-1])}" width="720" height="900"></button>' for p, i in ordem)
     ev = '\n'.join(f'    <li><span>{a}</span>{t}</li>' for a, t in TRIBUNA_EVENTOS)
     return head(P, 'Tribuna e eventos · Porcaro e Paladini', 'Plenários do Júri, congressos, palestras e homenagens da equipe do Porcaro e Paladini.') + nav(P, 'tribuna') + topo(P, [(None, 'Tribuna')], 'Na tribuna e nos congressos', 'Plenários do Júri, sustentações, congressos, palestras e a formação de novos advogados.') + f'''

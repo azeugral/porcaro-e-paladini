@@ -36,7 +36,7 @@ def head(P, titulo, desc, pre=None):
 <link rel="apple-touch-icon" href="{P}img/icon-180.png">
 <link rel="preload" href="{P}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{P}fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-{pre_l}<link rel="stylesheet" href="{P}css/site.css?v=20261128">
+{pre_l}<link rel="stylesheet" href="{P}css/site.css?v=20261130">
 </head>
 <body>
 '''
@@ -76,7 +76,7 @@ def rodape(P):
   <ul class="rod-eq">
 {eq}
   </ul>
-  <p>{ESC["end1"]}<br>{ESC["end2"]} · <a href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a></p>
+  <p>{ESC["end1"]}<br>{ESC["end2"]} · <a href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a><br><a href="mailto:{ESC["email"]}">{ESC["email"]}</a></p>
   <p class="rod-pags">{pags} · <a href="{P}contato/">Contato</a></p>
   <p class="rod-lrgz">Site por <a href="https://lrgz.com.br">L R G Z</a></p>
 </footer>
@@ -315,6 +315,7 @@ def escritorio():
       <li><span>Registro</span><p>Sociedade de advogados · {ESC["oab"]}</p></li>
       <li><span>Telefone</span><a class="lnk" href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a></li>
       <li><span>WhatsApp</span><a class="lnk" href="https://wa.me/{ESC["zap"]}" target="_blank" rel="noopener">{ESC["fixo"]}</a></li>
+      <li><span>E-mail</span><a class="lnk" href="mailto:{ESC["email"]}">{ESC["email"]}</a></li>
     </ul>
     <div class="mapa">
       <iframe title="Mapa do escritório em Muriaé" src="https://maps.google.com/maps?q={ESC["mapa"]}&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -546,6 +547,7 @@ def contato():
   </ul>
   <ul class="contatos contatos-esc sobe">
     <li><span>Telefone e WhatsApp</span><a href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a></li>
+    <li><span>E-mail</span><a href="mailto:{ESC["email"]}">{ESC["email"]}</a></li>
     <li><span>Endereço</span><p>{ESC["end1"]} · {ESC["end2"]}</p></li>
     <li><span>Registro</span><p>Sociedade de advogados · {ESC["oab"]}</p></li>
   </ul>

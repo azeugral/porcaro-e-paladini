@@ -4,6 +4,7 @@
 ESC = {
     'nome': 'Porcaro e Paladini',
     'oab': 'OAB/MG 860.119',
+    'email': 'contato@porcaroepaladini.com.br',
     'fixo': '(32) 2020-1045', 'fixo_tel': '+553220201045', 'zap': '553220201045',
     'end1': 'Rua Alcir Pires Vermelho, 360 · salas 201 e 202',
     'end2': 'Bairro São Francisco · Muriaé (MG)',

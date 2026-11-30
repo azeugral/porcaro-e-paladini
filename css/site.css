@@ -647,3 +647,6 @@ a.ft{display:block}
   .hm-botoes .btn{min-height:46px}
   .hm-dados strong{font-size:19px}
 }
+
+/* telefone e e-mail do rodapé sem quebrar no meio */
+.rodape a[href^="tel"],.rodape a[href^="mailto"]{white-space:nowrap}

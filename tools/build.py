@@ -72,7 +72,7 @@ def rodape(P):
 <footer class="rodape">
   <img src="{P}img/orn/pp-gelo.svg" alt="" class="rod-pp" width="56" height="53">
   <img src="{P}img/orn/escrita-forte-gelo.svg" alt="Porcaro e Paladini" class="rod-escrita" width="260" height="33">
-  <p class="rod-sub">Advocacia especializada</p>
+  <p class="rod-sub">Advocacia especializada · Sociedade de advogados {ESC["oab"]}</p>
   <ul class="rod-eq">
 {eq}
   </ul>
@@ -312,6 +312,7 @@ def escritorio():
   <div class="sede sobe">
     <ul class="contatos">
       <li><span>Endereço</span><p>{ESC["end1"]}<br>{ESC["end2"]}</p></li>
+      <li><span>Registro</span><p>Sociedade de advogados · {ESC["oab"]}</p></li>
       <li><span>Telefone</span><a class="lnk" href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a></li>
       <li><span>WhatsApp</span><a class="lnk" href="https://wa.me/{ESC["zap"]}" target="_blank" rel="noopener">{ESC["fixo"]}</a></li>
     </ul>
@@ -546,6 +547,7 @@ def contato():
   <ul class="contatos contatos-esc sobe">
     <li><span>Telefone e WhatsApp</span><a href="tel:{ESC["fixo_tel"]}">{ESC["fixo"]}</a></li>
     <li><span>Endereço</span><p>{ESC["end1"]} · {ESC["end2"]}</p></li>
+    <li><span>Registro</span><p>Sociedade de advogados · {ESC["oab"]}</p></li>
   </ul>
 </section>
 ''' + rodape(P)

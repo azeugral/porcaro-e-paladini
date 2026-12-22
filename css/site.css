@@ -650,3 +650,16 @@ a.ft{display:block}
 
 /* telefone e e-mail do rodapé sem quebrar no meio */
 .rodape a[href^="tel"],.rodape a[href^="mailto"]{white-space:nowrap}
+
+/* 22/12: uma associada só; grades fechadas sem buraco */
+.eq-assoc{grid-template-columns:minmax(0,330px)}
+.eq-outros{grid-template-columns:repeat(2,minmax(0,300px))}
+.direto{grid-template-columns:repeat(3,1fr)}
+.grade.g2{grid-template-columns:repeat(2,1fr);max-width:760px}
+.quem-esc img{aspect-ratio:auto;object-fit:contain;height:auto;padding:8px;filter:none}
+@media (max-width:640px){
+  .eq-assoc{grid-template-columns:minmax(0,calc(50% - 5px))}
+  .eq-outros{grid-template-columns:1fr 1fr;gap:10px}
+  .direto{grid-template-columns:1fr}
+  .grade.g6 .ft:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
+}

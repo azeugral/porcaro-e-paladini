@@ -61,19 +61,19 @@
   /* formulário → WhatsApp do escritório, indicando quem cuida do assunto */
   var form=d.getElementById('form');
   if(!form)return;
-  var EQ=JSON.parse(form.dataset.eq), dest=d.getElementById('destino');
+  var EQ=JSON.parse(form.dataset.eq), dest=d.getElementById('destino'), ESC={nome:'Porcaro e Paladini'}; /* área sem responsável: atende o escritório */
   var q=new URLSearchParams(location.search);
   if(q.get('area')){var r0=form.querySelector('[name=area][data-a="'+q.get('area')+'"]');if(r0)r0.checked=true}
   if(q.get('p')&&EQ[q.get('p')])form.elements.quem.value=q.get('p');
   function quem(){var esc=form.elements.quem.value;if(esc)return esc;var r=form.querySelector('[name=area]:checked');return r?r.dataset.p:'marcos-paladini'}
-  function atualiza(){dest.textContent=EQ[quem()].nome}
+  function atualiza(){dest.textContent=(EQ[quem()]||ESC).nome}
   form.addEventListener('change',atualiza);atualiza();
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var f=form.elements, nome=f.nome.value.trim(), erro=form.querySelector('.erro');
     if(!nome){erro.hidden=false;f.nome.focus();return}
     erro.hidden=true;
-    var p=EQ[quem()], area=(form.querySelector('[name=area]:checked')||{}).value;
+    var p=EQ[quem()]||ESC, area=(form.querySelector('[name=area]:checked')||{}).value;
     var linhas=['Olá! Sou *'+nome+'* e preciso de orientação do escritório.',''];
     if(area)linhas.push('*Assunto:* '+area);
     linhas.push('*Falar com:* '+p.nome);

@@ -19,17 +19,18 @@ Conteúdo em `tools/dados.py`, modelos em `tools/build.py`: `python -I tools/bui
 ## Confirmado pelo Marcos (27/11)
 - Endereço: Rua Alcir Pires Vermelho, 360, salas 201 e 202, São Francisco, Muriaé.
 - Juiz de Fora: desconsiderar (saiu do site).
-- Áreas: violência contra a mulher entra no criminal (vai para o Marcos); consumidor com a Raíssa; Vanessa só trabalho.
-- OAB da Raíssa: OAB/MG 215.640. OAB da Vanessa: OAB/MG 242.323.
+- Áreas: violência contra a mulher entra no criminal (vai para o Marcos).
+- OAB da Vanessa: OAB/MG 242.323.
 - Ágatha Lima, estagiária (OAB/MG 59.750-E, 9º período de Direito na FAMINAS): entra na Equipe com card próprio, sem página nem WhatsApp. Retrato original em `_ref/equipe/aghata/`.
 
 ## Pedidos do Marcos (27/11, 19h)
 - Capa sem a foto dele com o Lucas: no quadro do hero fica a logo PP + escrita, até existir foto do time completo.
-- Áreas: sai família e consumidor como frentes; entram Cível em geral (Raíssa, com família e consumidor dentro), Penal tributário (Marcos e Lucas) e Empresarial (Raíssa). "Quatro frentes" = criminal, cível, empresarial e trabalho.
+- Áreas: sai família e consumidor como frentes; entram Cível em geral (Vanessa, com família e consumidor dentro), Penal tributário (Marcos e Lucas) e Empresarial (sem responsável definido desde 22/12, atende o escritório). "Quatro frentes" = criminal, cível, empresarial e trabalho.
 - Penal médico (Marcos e Lucas) entrou como 8ª área: defesa de médicos e profissionais de saúde.
 - OAB suplementar do Marcos: OAB/RJ 253.421.
 
 ## CONFIRMAR
+- Quem assume o Empresarial (hoje aparece "Porcaro e Paladini").
 - Foto do time completo para voltar à capa.
 - Thalya Souza: dados e foto direto com ela (pedir o número ao Marcos).
 - Fotos do escritório: serão trocadas pelas que o escritório mandar.

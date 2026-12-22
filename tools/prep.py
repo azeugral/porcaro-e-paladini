@@ -4,7 +4,7 @@ from PIL import Image
 C=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 R=os.path.join(C,'_ref'); IG=os.path.join(R,'ig'); OLD=os.path.join(R,'site-antigo'); EQ=os.path.join(R,'equipe')
 OUT=os.path.join(C,'site-escritorio','img')
-L=os.path.join(EQ,'lucas-porcaro','ig'); V=os.path.join(EQ,'vanessa-dalapaula','ig'); RA=os.path.join(EQ,'raissa-montesano','ig')
+L=os.path.join(EQ,'lucas-porcaro','ig'); V=os.path.join(EQ,'vanessa-dalapaula','ig')
 def crop(src,nome,ratio,cx=.5,cy=.5,w=None,box=None,q=86):
     im=Image.open(src).convert('RGB')
     if box:
@@ -23,17 +23,15 @@ crop(os.path.join(L,'091_CkHVx9mrgDJ_4.jpg'),'og',1200/630,box=(.33,0,1,1),cy=.3
 crop(os.path.join(OLD,'DSC_0634-copiar.jpg'),'equipe/marcos',4/5,cx=.63,w=800)
 crop(os.path.join(OLD,'DSC_0714.jpg'),'equipe/lucas',4/5,cx=.47,w=800)
 crop(os.path.join(V,'018_DdIT07QjANS_1.jpg'),'equipe/vanessa',4/5,cy=.0,w=800)
-crop(os.path.join(RA,'014_C7FjkHUr2S-.jpg'),'equipe/raissa',4/5,cx=.55,w=800)
 crop(os.path.join(IG,'147_C9A2C9ABnvw.jpg'),'escritorio',4/5,cx=.55,w=900)
 G=[(os.path.join(L,'001_DOuSEF-kY2U.jpg'),.42,.5),
    (os.path.join(IG,'209_CzD9bokrHMe_1.jpg'),.55,.5),
-   (os.path.join(RA,'010_DQfsK2XiXNE.jpg'),.5,.5),
    (os.path.join(L,'023_DSdwzYGkZ-N_1.jpg'),.5,.4),
    (os.path.join(IG,'043_DUdZMmQDvud.jpg'),.5,.35),
    (os.path.join(V,'110_DMNbDXRMbzv_3.jpg'),.5,.45),
    (os.path.join(L,'006_Db5zVOFHHm4_15.jpg'),.6,.4),
    (os.path.join(IG,'033_DWFMcBxDd8p_1.jpg'),.5,.5)]
-for i,(f,cx,cy) in enumerate(G,1): crop(f,f'tribuna/t{i}',4/5,cx,cy,w=720)
+for i,(f,cx,cy) in zip((1,2,4,5,6,7,8),G): crop(f,f'tribuna/t{i}',4/5,cx,cy,w=720)
 # hero e og espelhados: o Lucas fica do lado de "Porcaro" e o Marcos do lado de "Paladini"
 from PIL import ImageOps
 for f in ('hero','og'):
@@ -43,7 +41,6 @@ for f in ('hero','og'):
 GAL={
  'marcos-paladini':[(os.path.join(IG,'209_CzD9bokrHMe_1.jpg'),.55,.5),(os.path.join(IG,'033_DWFMcBxDd8p_1.jpg'),.5,.5),(os.path.join(IG,'266_CkqNcBcrce9.jpg'),.5,.5),(os.path.join(IG,'043_DUdZMmQDvud.jpg'),.5,.35),(os.path.join(IG,'284_ChuWWoyrV9H.jpg'),.42,.55),(os.path.join(IG,'316_B9g-u_SB1aG_2.jpg'),.5,.5)],
  'lucas-porcaro':[(os.path.join(L,'001_DOuSEF-kY2U.jpg'),.42,.5),(os.path.join(L,'023_DSdwzYGkZ-N_1.jpg'),.5,.4),(os.path.join(L,'006_Db5zVOFHHm4_15.jpg'),.6,.4),(os.path.join(L,'069_CvqnOEjLF3Y_4.jpg'),.45,.5),(os.path.join(L,'033_DJDMCVIxz25_5.jpg'),.5,.5),(os.path.join(L,'049_C7NaDi7uWDM_v.jpg'),.5,.45)],
- 'raissa-montesano':[(os.path.join(RA,'010_DQfsK2XiXNE.jpg'),.5,.5),(os.path.join(RA,'013_C7K1s6KLJZZ.jpg'),.5,.5),(os.path.join(RA,'012_C-IibyMuA6e.jpg'),.55,.5),(os.path.join(RA,'018_CrgnD7GumqT_1.jpg'),.5,.5)],
  'vanessa-dalapaula':[(os.path.join(V,'110_DMNbDXRMbzv_3.jpg'),.5,.45),(os.path.join(V,'110_DMNbDXRMbzv_1.jpg'),.5,.5),(os.path.join(V,'110_DMNbDXRMbzv_2.jpg'),.5,.5),(os.path.join(V,'039_DZ29caEsKrA.jpg'),.5,.5),(os.path.join(V,'006_DfDkVKcghn2.jpg'),.5,.5),(os.path.join(V,'080_DUKFgB0jLrD_1.jpg'),.5,.5)],
 }
 for slug,fs in GAL.items():

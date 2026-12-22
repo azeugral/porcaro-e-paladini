@@ -36,7 +36,7 @@ def head(P, titulo, desc, pre=None):
 <link rel="apple-touch-icon" href="{P}img/icon-180.png">
 <link rel="preload" href="{P}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{P}fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-{pre_l}<link rel="stylesheet" href="{P}css/site.css?v=20261130">
+{pre_l}<link rel="stylesheet" href="{P}css/site.css?v=20261222">
 </head>
 <body>
 '''
@@ -86,7 +86,7 @@ def rodape(P):
   <figure><img alt=""><figcaption></figcaption></figure>
 </div>
 
-<script src="{P}js/main.js?v=20261128b"></script>
+<script src="{P}js/main.js?v=20261222"></script>
 </body>
 </html>
 '''
@@ -150,7 +150,7 @@ def grade_equipe(P):
   <div class="eq eq-socios">
 {soc}
   </div>
-  <p class="eq-rot sobe">Associadas</p>
+  <p class="eq-rot sobe">Associada</p>
   <div class="eq eq-assoc">
 {ass}
   </div>
@@ -160,6 +160,8 @@ def grade_equipe(P):
   </div>'''
 
 def quem_area(P, slugs):
+    if not slugs:
+        return f'<span>{ESC["nome"]}</span>'
     return ' · '.join(f'<span>{PESSOA[s]["curto"]}<b> {PESSOA[s]["nome"].split(" ", 1)[1]}</b></span>' for s in slugs)
 
 def cards_areas(P):
@@ -208,7 +210,7 @@ CAPA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'capa.html'
 # ---------------- HOME ----------------
 def home():
     P = ''
-    fotos = [(s, 1) for s in ('marcos-paladini', 'lucas-porcaro', 'raissa-montesano', 'vanessa-dalapaula') if (s, 1) not in FORA]
+    fotos = [(s, 1) for s in ('marcos-paladini', 'lucas-porcaro', 'vanessa-dalapaula') if (s, 1) not in FORA]
     trib = '\n'.join(f'    <a class="ft sobe" href="tribuna/"><img src="img/equipe/{s}/g{n}.webp" alt="{PESSOA[s]["nome"]}: {e(PESSOA[s]["gal"][n-1])}" width="720" height="900"></a>' for s, n in fotos)
     return head(P, 'Porcaro e Paladini · Advocacia especializada · Muriaé (MG)',
                 'Porcaro e Paladini Advocacia Especializada: criminal e Tribunal do Júri, penal tributário, penal médico, cível, empresarial, trabalho e previdenciário. Sede em Muriaé (MG), atuação em todo o Brasil.', 'img/og.webp') + nav(P, 'inicio') + f'''
@@ -230,7 +232,7 @@ def home():
       <li><span class="fls">fls. 01</span><strong>Desde 2020</strong><span>Sede em Muriaé, atuação em todo o Brasil</span></li>
       <li><span class="fls">fls. 02</span><strong>Tribunal do Júri</strong><span>Banca de defesa em plenários de vários estados</span></li>
       <li><span class="fls">fls. 03</span><strong>Quatro frentes</strong><span>Criminal, cível, empresarial e trabalho</span></li>
-      <li><span class="fls">fls. 04</span><strong>Comissões da OAB</strong><span>Júri, penal e carcerário, violência contra a mulher</span></li>
+      <li><span class="fls">fls. 04</span><strong>Comissões da OAB</strong><span>Tribunal do Júri, direito penal e carcerário</span></li>
     </ul>
   </div>
 </section>
@@ -251,7 +253,7 @@ def home():
   <img class="orn orn-pp-dir" src="img/orn/pp-tinta.svg" alt="" aria-hidden="true">
   <div class="cab sobe">
     <h2>Quem cuida do seu caso</h2>
-    <p>Dois sócios dedicados à defesa criminal e ao Júri, e advogadas à frente do cível, do empresarial, do trabalho e do previdenciário.</p>
+    <p>Dois sócios dedicados à defesa criminal e ao Júri, e uma equipe que cuida também do cível, do empresarial, do trabalho e do previdenciário.</p>
   </div>
 {grade_equipe(P)}
 </section>
@@ -261,7 +263,7 @@ def home():
     <h2>Na tribuna e nos congressos</h2>
     <p>Plenários do Júri, sustentações, congressos e a formação de novos advogados.</p>
   </div>
-  <div class="grade">
+  <div class="grade{" g2" if len(fotos) == 2 else ""}">
 {trib}
   </div>
   <p class="mais sobe"><a class="lnk lnk-claro" href="tribuna/">Ver todas as fotos e eventos</a></p>
@@ -279,7 +281,7 @@ def escritorio():
     <div class="esc-info sobe">
       <h2 class="h2-esq">Nossa história</h2>
       <p>O Porcaro e Paladini nasceu em 2020, da união de Lucas Porcaro e Marcos Paladini, dois advogados com a vida dedicada à defesa criminal e ao Tribunal do Júri. Lucas vem de uma família de advogados; Marcos, da tribuna do Júri desde 2014.</p>
-      <p>A banca de defesa ganhou plenários em vários estados, congressos do Júri e os tribunais superiores. Com o tempo, a equipe cresceu: a Dra. Raíssa Montesano trouxe a atuação no cível e no empresarial, e a Dra. Vanessa Dala Paula, formada dentro do escritório, assumiu as causas trabalhistas e previdenciárias.</p>
+      <p>A banca de defesa ganhou plenários em vários estados, congressos do Júri e os tribunais superiores. Com o tempo, a equipe cresceu e o escritório passou a atuar também no cível e no empresarial. A Dra. Vanessa Dala Paula, formada dentro do escritório, assumiu as causas trabalhistas e previdenciárias.</p>
       <p>Em 2024 o escritório se mudou para a sede atual, no Bairro São Francisco, em Muriaé, pensada para o conforto e a privacidade de quem chega.</p>
       <blockquote>"O tribunal do júri não permite amadorismo. É a vida humana em jogo, tratamos da liberdade."</blockquote>
     </div>
@@ -331,7 +333,8 @@ def areas():
     for i, (aid, tit, res, curta, longo, sits, quem) in enumerate(AREAS, 1):
         sl = ''.join(f'<li>{s}</li>' for s in sits)
         qm = '\n'.join(f'''        <a class="quem" href="{P}equipe/{s}/"><img src="{P}img/equipe/{PESSOA[s]["foto"]}.webp" alt="" width="800" height="1000"><span><strong>{PESSOA[s]["nome"]}</strong>{PESSOA[s]["cargo"]}</span></a>''' for s in quem)
-        p0 = PESSOA[quem[0]]
+        if not quem:
+            qm = f'''        <a class="quem quem-esc" href="{P}escritorio/"><img src="{P}img/orn/pp-tinta.svg" alt="" width="56" height="53"><span><strong>{ESC["nome"]}</strong>Equipe do escritório</span></a>'''
         blocos.append(f'''  <article class="bloco sobe" id="{aid}">
     <div class="bloco-txt">
       <span class="area-n">{i:02d}</span>
@@ -357,7 +360,7 @@ def areas():
 # ---------------- EQUIPE ----------------
 def equipe():
     P = '../'
-    return head(P, 'Equipe · Porcaro e Paladini', 'Conheça os advogados do Porcaro e Paladini: Marcos Paladini, Lucas Porcaro, Raíssa Montesano e Vanessa Dala Paula.') + nav(P, 'equipe') + topo(P, [(None, 'Equipe')], 'Equipe', 'Dois sócios dedicados à defesa criminal e ao Júri, e advogadas à frente do cível, do empresarial, do trabalho e do previdenciário.') + f'''
+    return head(P, 'Equipe · Porcaro e Paladini', 'Conheça os advogados do Porcaro e Paladini: Marcos Paladini, Lucas Porcaro e Vanessa Dala Paula.') + nav(P, 'equipe') + topo(P, [(None, 'Equipe')], 'Equipe', 'Dois sócios dedicados à defesa criminal e ao Júri, e uma equipe que cuida também do cível, do empresarial, do trabalho e do previdenciário.') + f'''
 <section class="sec claro">
   <img class="orn orn-pp-dir" src="{P}img/orn/pp-tinta.svg" alt="" aria-hidden="true">
 {grade_equipe(P)}
@@ -455,7 +458,7 @@ def tribuna():
     ev = '\n'.join(f'    <li><span>{a}</span>{t}</li>' for a, t in TRIBUNA_EVENTOS)
     return head(P, 'Tribuna e eventos · Porcaro e Paladini', 'Plenários do Júri, congressos, palestras e homenagens da equipe do Porcaro e Paladini.') + nav(P, 'tribuna') + topo(P, [(None, 'Tribuna')], 'Na tribuna e nos congressos', 'Plenários do Júri, sustentações, congressos, palestras e a formação de novos advogados.') + f'''
 <section class="sec escuro">
-  <div class="grade">
+  <div class="grade{" g6" if len(ordem) % 3 == 0 else ""}">
 {fts}
   </div>
   <ul class="eventos sobe">
@@ -473,7 +476,7 @@ def duvidas():
         g = [i for i in itens if i[0] == k]
         if not g: continue
         grupos.append(f'  <h2 class="faq-grupo sobe" id="d-{k}">{NOMES_AREA[k]}</h2>\n  <div class="faq">\n{faq_html(g)}\n  </div>')
-    return head(P, 'Dúvidas frequentes · Porcaro e Paladini', 'Dúvidas sobre prisão, Tribunal do Júri, prova digital, medida protetiva, rescisão trabalhista, benefícios do INSS e mais, respondidas pela equipe do Porcaro e Paladini.') + nav(P, 'duvidas') + topo(P, [(None, 'Dúvidas')], 'Dúvidas frequentes', 'As perguntas que mais chegam ao escritório, respondidas por quem cuida de cada área.') + f'''
+    return head(P, 'Dúvidas frequentes · Porcaro e Paladini', 'Dúvidas sobre prisão, Tribunal do Júri, prova digital, rescisão trabalhista, benefícios do INSS e mais, respondidas pela equipe do Porcaro e Paladini.') + nav(P, 'duvidas') + topo(P, [(None, 'Dúvidas')], 'Dúvidas frequentes', 'As perguntas que mais chegam ao escritório, respondidas por quem cuida de cada área.') + f'''
 <section class="sec escuro sec-duvidas">
 {chr(10).join(grupos)}
   <p class="aviso sobe">Respostas de caráter informativo. Cada caso depende dos próprios fatos e documentos.</p>
@@ -485,7 +488,7 @@ def contato():
     P = '../'
     chips = []
     for aid, tit, *_r in AREAS:
-        quem = AREA[aid][6][0]
+        quem = (AREA[aid][6] or [''])[0]
         chips.append(f'        <label><input type="radio" name="area" value="{tit}" data-a="{aid}" data-p="{quem}"{" checked" if aid == "criminal" else ""}><span>{tit}</span></label>')
     ops = '\n'.join(f'          <option value="{p["slug"]}">{p["nome"]}</option>' for p in ADV)
     perfis = '\n'.join(f'      <li><a href="{zap(p)}" target="_blank" rel="noopener"><img src="{P}img/equipe/{p["foto"]}.webp" alt="" width="800" height="1000"><span><strong>{p["nome"]}</strong>Pelo WhatsApp do escritório</span></a></li>' for p in ADV)
